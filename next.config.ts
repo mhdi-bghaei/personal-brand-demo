@@ -5,10 +5,17 @@ const isProd = process.env.NODE_ENV === "production";
 const nextConfig: NextConfig = {
   output: "export",
   basePath: isProd ? "/personal-brand-demo" : "",
-  assetPrefix: isProd ? "/personal-brand-demo/" : "",
   trailingSlash: true,
   images: {
     unoptimized: true,
+  },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
   },
 };
 
